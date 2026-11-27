@@ -4,7 +4,7 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/og-image.png';
-import { getLanguageFromURL, getTranslations, getLocale, getAlternateLanguagePath, getTagLabel } from '../i18n';
+import { getLanguageFromURL, getTranslations, getLocale, getTagLabel } from '../i18n';
 
 interface Props {
 	title: string;
@@ -21,13 +21,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const lang = getLanguageFromURL(Astro.url.pathname);
 const t = getTranslations(lang);
 const locale = getLocale(lang);
-const alternate = getAlternateLanguagePath(Astro.url.pathname, lang);
-const alternateURL = new URL(alternate.path, Astro.site);
-
-// Korean version URL for x-default (always the Korean version)
-const koreanPath = lang === 'ko' ? Astro.url.pathname : Astro.url.pathname.replace(/^\/en/, '') || '/';
-const koreanURL = new URL(koreanPath, Astro.site);
-
 // 아티클인 경우 동적 OG 이미지 생성, 아니면 기본 이미지 사용
 let ogImage: string;
 if (image?.src) {
@@ -61,14 +54,9 @@ const ogLocale = locale.replace('-', '_');
 	rel="alternate"
 	type="application/rss+xml"
 	title={t.site.title}
-	href={new URL(lang === 'en' ? 'en/rss.xml' : 'rss.xml', Astro.site)}
+	href={new URL('/rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
-
-<!-- Language alternates -->
-<link rel="alternate" hreflang="ko" href={koreanURL} />
-<link rel="alternate" hreflang="en" href={lang === 'en' ? canonicalURL : new URL(`/en${Astro.url.pathname}`, Astro.site)} />
-<link rel="alternate" hreflang="x-default" href={koreanURL} />
 
 <!-- Font preloads -->
 <link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />

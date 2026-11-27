@@ -198,7 +198,7 @@ const isTranslation = tags?.includes('translation') ?? false;
 							(!publish || series) && (
 								<div class="post-labels">
 									{!publish && <span class="post-label draft-badge">DRAFT</span>}
-									{series && <a class="post-label series-badge" href={`${lang === 'en' ? '/en' : ''}/series/#${series.slug}`}>{series.title} · {t.ui.seriesPart.replace('{order}', String(series.order))}</a>}
+									{series && <a class="post-label series-badge" href={`/series/#${series.slug}`}>{series.title} · {t.ui.seriesPart.replace('{order}', String(series.order))}</a>}
 								</div>
 							)
 						}

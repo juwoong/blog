@@ -34,13 +34,6 @@ const blogKo = defineCollection({
   schema: postSchema,
 });
 
-// English posts collection
-const blogEn = defineCollection({
-  loader: glob({ base: "./src/content/blog/en", pattern: "**/*.{md,mdx}" }),
-  schema: postSchema,
-});
-
 export const collections = {
   'blog-ko': blogKo,
-  'blog-en': blogEn,
 };
